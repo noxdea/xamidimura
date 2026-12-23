@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-24
 
 - `SourceRevision.file_digest` raises `Xamidimura::Error` for pipes and devices,
   as `read` and `signature` do, instead of waiting for them to end.
