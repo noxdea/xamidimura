@@ -13,7 +13,7 @@ module Xamidimura
     end
 
     def self.file_digest(path)
-      raise TypeError, "path must be a String" unless path.is_a?(String)
+      signature(path) # rejects devices and pipes, which may never reach their end
 
       Digest::SHA256.file(path).hexdigest
     rescue SystemCallError => error

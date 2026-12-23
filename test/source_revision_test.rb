@@ -38,6 +38,15 @@ class SourceRevisionTest < Minitest::Test
     end
   end
 
+  def test_every_file_method_rejects_a_path_that_is_not_a_regular_file
+    [Dir.tmpdir, File::NULL].each do |path|
+      %i[signature read file_digest].each do |method|
+        assert_raises(Xamidimura::Error, "#{method} #{path}") { Xamidimura::SourceRevision.public_send(method, path) }
+      end
+    end
+    assert_raises(TypeError) { Xamidimura::SourceRevision.file_digest(nil) }
+  end
+
   def test_read_retries_if_the_file_changes_during_the_read
     Dir.mktmpdir do |directory|
       path = File.join(directory, "source")
