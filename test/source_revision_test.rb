@@ -32,6 +32,9 @@ class SourceRevisionTest < Minitest::Test
       assert_raises(Xamidimura::Error) { Xamidimura::SourceRevision.read(link, reject_symlink: true) }
       assert_raises(ArgumentError) { Xamidimura::SourceRevision.signature(path, reject_symlink: :yes) }
       assert_raises(TypeError) { Xamidimura::SourceRevision.signature(Object.new) }
+      assert_equal "bytes", Xamidimura::SourceRevision.read(link).bytes
+      assert_equal "bytes", Xamidimura::SourceRevision.read(path, reject_symlink: true).bytes
+      [1, 10].each { |attempts| assert_equal "bytes", Xamidimura::SourceRevision.read(path, attempts: attempts).bytes }
       [0, 11, 1.5].each do |attempts|
         assert_raises(ArgumentError) { Xamidimura::SourceRevision.read(path, attempts: attempts) }
       end
